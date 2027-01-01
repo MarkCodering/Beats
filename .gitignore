@@ -1,0 +1,9 @@
+node_modules
+dist
+target
+*.tsbuildinfo
+.DS_Store
+# `npm run ios:init` and `npm run android:init` make these. Once you change anything inside, commit it instead.
+src-tauri/gen/android
+src-tauri/gen/apple
+src-tauri/gen/schemas

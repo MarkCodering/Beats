@@ -1,0 +1,34 @@
+[package]
+name = "impel"
+description = "An assistant that lives on your device."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "impel_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = ["engines"]
+# Turned off only to type-check the shell without a C++ toolchain for the target.
+engines = ["impel-core/llama", "impel-core/whisper"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+impel-core.workspace = true
+serde_json.workspace = true
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSError", "NSObject", "NSString", "NSURL", "NSValue"] }

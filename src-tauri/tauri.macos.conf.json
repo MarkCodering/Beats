@@ -1,0 +1,7 @@
+{
+  "app": {
+    "windows": [
+      { "title": "Impel", "width": 1280, "height": 840, "minWidth": 380, "minHeight": 560, "titleBarStyle": "Overlay", "hiddenTitle": true, "trafficLightPosition": { "x": 24, "y": 30 } }
+    ]
+  }
+}

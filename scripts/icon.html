@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- Draws the app icon. With `npm run dev` running, open /scripts/icon.html, save the canvas as
+     src-tauri/icons/source.png, then run `npx tauri icon src-tauri/icons/source.png --ios-color "#010205"`. -->
+<style>body{margin:0;background:#010205}canvas{width:1024px;height:1024px;display:block;background:radial-gradient(circle at 50% 38%,#24262c,#010205 72%)}</style>
+<canvas></canvas>
+<script type="module">
+  import { impeller } from '/src/art/impeller.ts';
+  impeller(document.querySelector('canvas'), { theme: 'dark', still: true, pose: { s: 0.32, tilt: 0.34, yaw: -0.3, n: 22, light: 1.8, pitch: 0.8, sweep: 0.8, spin: 0 } });
+</script>
