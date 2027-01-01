@@ -6,8 +6,8 @@ import { iconOf, isOnline } from '../ui/Prompt';
 
 const TABS = [
   { kind: 'skill', name: 'Skills', lead: 'A skill is a way of working. Type @ in a chat to use one.' },
-  { kind: 'mcp', name: 'MCP servers', lead: 'Connect tools that speak the Model Context Protocol. Add one with @, and Impel asks before each use.' },
-  { kind: 'plugin', name: 'Plugins', lead: 'What Impel can do besides write.' },
+  { kind: 'mcp', name: 'MCP servers', lead: 'Connect tools that speak the Model Context Protocol. Add one with @, and Beats asks before each use.' },
+  { kind: 'plugin', name: 'Plugins', lead: 'What Beats can do besides write.' },
 ] as const;
 
 export function Extensions() {

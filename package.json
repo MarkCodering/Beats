@@ -1,5 +1,5 @@
 {
-  "name": "impel",
+  "name": "beats",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "check": "tsc && vitest run && cargo test -p impel-core -p impel-dev",
-    "core": "cargo run -p impel-dev -- --actor --phone",
+    "core": "cargo run -p impel-dev --no-default-features -- --actor --phone --dir target/preview-phone",
+    "core:desktop": "cargo run -p impel-dev --no-default-features -- --actor --dir target/preview-desktop",
     "ios:init": "node scripts/mobile.mjs ios init",
     "ios": "node scripts/mobile.mjs ios dev",
     "ios:build": "node scripts/mobile.mjs ios build",

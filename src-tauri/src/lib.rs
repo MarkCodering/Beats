@@ -1,4 +1,4 @@
-//! The shell around Impel's core: a window, a folder to keep things in, and a voice.
+//! The shell around Beats’ core: a window, a folder to keep things in, and a voice.
 
 #[cfg(target_os = "ios")]
 mod backup;
@@ -13,7 +13,7 @@ use tauri::{Emitter, Manager, State};
 #[tauri::command]
 async fn call(app: State<'_, App>, cmd: String, args: Value) -> Result<Value, Error> {
     let app = app.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || app.call(&cmd, &args)).await.map_err(|_| Error::say("Something went wrong inside Impel. Try that again."))?
+    tauri::async_runtime::spawn_blocking(move || app.call(&cmd, &args)).await.map_err(|_| Error::say("Something went wrong inside Beats. Try that again."))?
 }
 
 #[cfg(feature = "engines")]
@@ -84,5 +84,5 @@ pub fn run() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("Impel could not start");
+        .expect("Beats could not start");
 }

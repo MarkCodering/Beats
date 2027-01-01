@@ -1,6 +1,6 @@
 [package]
 name = "impel-core"
-description = "Everything Impel does on the device: inference, memory, vault, schedule, extensions."
+description = "Everything Beats does on the device: inference, memory, vault, schedule, extensions."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

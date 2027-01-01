@@ -5,6 +5,7 @@ import './style/beats.css';
 import './style/app.css';
 import './style/first-run.css';
 import './style/extra.css';
+import './style/desktop.css';
 import { App } from './App';
 import { mobile, start } from './core';
 import { open, theme } from './store';
@@ -33,6 +34,6 @@ try {
   fit();
   render(<App />, root);
 } catch (e) {
-  root.textContent = `Impel could not open. ${e instanceof Error ? e.message : e}`;
+  root.textContent = `Beats could not open. ${e instanceof Error ? e.message : e}`;
   root.className = 'i-fatal';
 }

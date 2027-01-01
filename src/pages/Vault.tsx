@@ -29,7 +29,7 @@ export function Vault() {
   const [find, setFind] = useState('');
   const [open, setOpen] = useState<number | undefined>(v.at === 'vault' ? v.item : undefined);
   const [adding, setAdding] = useState(false);
-  useEffect(() => { if (v.at === 'vault' && v.item) setOpen(v.item); }, [v]);
+  useEffect(() => { if (v.at === 'vault' && v.item) { setKind(0); setFind(''); setOpen(v.item); } }, [v]);
   const grid = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (open) grid.current?.querySelector('[data-span=big]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -46,7 +46,7 @@ export function Vault() {
   return (
     <div class="i-wrap">
       <div class="i-title">
-        <div><h2>Vault.</h2><p>Everything you add and everything Impel draws, kept on {s.device}.</p></div>
+        <div><h2>Vault.</h2><p>Everything you add and everything Beats draws, kept on {s.device}.</p></div>
         <label class="bt-btn bt-btn--primary i-upload"><Icon name="plus" size={22} />{adding ? 'Adding' : 'Add files'}<input type="file" multiple aria-label="Add files to the Vault" onChange={(e) => { void add(e.currentTarget.files); }} /></label>
       </div>
       {s.vault.length > 0 && (
@@ -63,7 +63,7 @@ export function Vault() {
               <button type="button" aria-label={i.name} aria-expanded={on} onClick={() => setOpen(on ? undefined : i.id)}><Face i={i} /></button>
               <div class="i-tag i-glass" data-theme="dark">
                 <span>{i.name}</span>
-                <small>{i.madeBy === 'impel' ? 'Made by Impel' : 'Added by you'}, {size(i.size)}{i.kind !== 'pic' && !i.readable ? '. No words found in it' : ''}</small>
+                <small>{i.madeBy === 'impel' ? 'Made by Beats' : 'Added by you'}, {size(i.size)}{i.kind !== 'pic' && !i.readable ? '. No words found in it' : ''}</small>
                 {on && (
                   <div>
                     <Button small kind="primary" onClick={() => { tray.value = [i.id]; go({ at: 'chat', thread: null, project: i.projectId }); }}>Use in a chat</Button>
@@ -76,7 +76,7 @@ export function Vault() {
           );
         })}
       </div>
-      {!shown.length && <p class="i-none">{s.vault.length ? 'Nothing here matches.' : 'Nothing here yet. Add a file, or ask Impel to draw something.'}</p>}
+      {!shown.length && <p class="i-none">{s.vault.length ? 'Nothing here matches.' : 'Nothing here yet. Add a file, or ask Beats to draw something.'}</p>}
     </div>
   );
 }

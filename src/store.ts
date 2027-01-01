@@ -18,7 +18,14 @@ export const live = signal<{ turn: number; text: string; using: string } | null>
 export const question = signal<Extract<News, { type: 'approve' }> | null>(null);
 export const problem = signal('');
 export const drawer = signal(false);
+export const dropped = signal<File[]>([]);
 export const slim = signal(false);
+try {
+  slim.value = localStorage.getItem('sidebar') === 'collapsed';
+  slim.subscribe((on) => {
+    try { localStorage.setItem('sidebar', on ? 'collapsed' : 'open'); } catch { /* Session only */ }
+  });
+} catch { /* Storage is optional. */ }
 /** Files picked in the Vault for the next question. */
 export const tray = signal<number[]>([]);
 

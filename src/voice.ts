@@ -159,7 +159,7 @@ export async function begin() {
   // Made before anything is awaited, because it too must follow directly from the tap.
   const ctx = (sound = new AudioContext());
   try {
-    if (!navigator.mediaDevices) throw new Error('This device does not let Impel use the microphone.');
+    if (!navigator.mediaDevices) throw new Error('This device does not let Beats use the microphone.');
     const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     if (mine !== session) {
       s.getTracks().forEach((t) => t.stop());
@@ -174,7 +174,7 @@ export async function begin() {
     ctx.createMediaStreamSource(s).connect(node);
   } catch (e) {
     end();
-    say(e instanceof DOMException && e.name === 'NotAllowedError' ? 'Impel needs the microphone to listen. Allow it in your device’s settings, then tap Talk again.' : e);
+    say(e instanceof DOMException && e.name === 'NotAllowedError' ? 'Beats needs the microphone to listen. Allow it in your device’s settings, then tap Talk again.' : e);
     return;
   }
   unfollow = follow((n) => {

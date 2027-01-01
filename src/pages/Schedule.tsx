@@ -40,7 +40,7 @@ export function Schedule() {
 
   return (
     <div class="i-wrap">
-      <div class="i-title"><div><h2>Schedule.</h2><p>Ask once. Impel does it on time, on {s.device}.<sup>1</sup></p></div></div>
+      <div class="i-title"><div><h2>Schedule.</h2><p>Ask once. Beats does it on time, on {s.device}.<sup>1</sup></p></div></div>
       <form class="i-sentence" onSubmit={(e) => void add(e)}>
         <span>Every</span>
         <select aria-label="Which days" value={days} onChange={(e) => setDays(+e.currentTarget.value)}>{SETS.map(([n, v]) => <option key={v} value={v}>{n}</option>)}</select>
@@ -82,7 +82,7 @@ export function Schedule() {
         ))}
       </ul>
       {!s.tasks.length && <p class="i-none"><Icon name="clock-countdown" /> Nothing is scheduled yet.</p>}
-      <p class="i-fn">1 {s.phone ? 'A phone only lets Impel work while it is open. You get a notification on time, and opening it starts the task.' : 'Runs while Impel is open and this computer is awake. A missed task starts when it next wakes.'}</p>
+      <p class="i-fn">1 {s.phone ? 'A phone only lets Beats work while it is open. You get a notification on time, and opening it starts the task.' : 'Runs while Beats is open and this computer is awake. A missed task starts when it next wakes.'}</p>
     </div>
   );
 }

@@ -117,7 +117,7 @@ function Piece({ b, id }: { b: Block; id: string }) {
       );
     case 'picture':
       // As an image, a drawing can neither run scripts nor fetch anything.
-      return <figure class="i-pic i-in"><img src={`data:image/svg+xml,${encodeURIComponent(b.svg.includes('xmlns=') ? b.svg : b.svg.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"'))}`} alt="Drawing made by Impel" /></figure>;
+      return <figure class="i-pic i-in"><img src={`data:image/svg+xml,${encodeURIComponent(b.svg.includes('xmlns=') ? b.svg : b.svg.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"'))}`} alt="Drawing made by Beats" /></figure>;
     case 'making':
       return <p class="i-how" role="status">{b.what}</p>;
   }

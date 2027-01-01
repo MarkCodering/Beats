@@ -3,7 +3,7 @@
 import type { News } from './types';
 
 const inApp = '__TAURI_INTERNALS__' in window;
-const DEV = 'http://127.0.0.1:4517';
+const DEV = `http://127.0.0.1:${Number(import.meta.env.VITE_CORE_PORT) || 4517}`;
 
 /** Asks the core to do something. A refusal comes back as an Error whose message can be shown as it is. */
 export async function call<T = void>(cmd: string, args: object = {}): Promise<T> {

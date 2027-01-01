@@ -44,7 +44,7 @@ const SHAPES: &str = "Write Markdown. The app draws these specially, so use one 
 - ```language for code.";
 
 pub fn system(s: &Settings, project: Option<&Project>, device: &str, spoken: bool) -> String {
-    let mut o = format!("You are Impel, an assistant that runs entirely on {device}. Nothing the person says leaves it.\n");
+    let mut o = format!("You are Beats, an assistant that runs entirely on {device}. Nothing the person says leaves it.\n");
     let level = |v: u8, a: &'static str, b: &'static str, c: &'static str| if v < 34 { a } else if v < 67 { b } else { c };
     if spoken {
         o.push_str("This is a live voice conversation. Answer in one or two short spoken sentences. No Markdown, lists, code or symbols.\n");

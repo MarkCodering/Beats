@@ -8,9 +8,10 @@ import { Project } from './pages/Project';
 import { Schedule } from './pages/Schedule';
 import { Vault } from './pages/Vault';
 import { remind } from './reminders';
-import { act, drawer, form, go, hasEngine, problem, slim, state, theme, thread, view } from './store';
+import { act, drawer, dropped, form, go, hasEngine, problem, slim, state, theme, thread, view } from './store';
 import { panel } from './voice';
 import { Icon, IconButton, Sure, useImpeller } from './ui/bits';
+import { Desktop } from './ui/Desktop';
 import { Prompt } from './ui/Prompt';
 import { Sidebar } from './ui/Sidebar';
 import { Thread } from './ui/Thread';
@@ -68,24 +69,25 @@ function Home() {
         e.preventDefault();
         setOver(false);
         const files = [...e.dataTransfer!.files];
-        if (view.value.at !== 'chat') go({ at: 'chat', thread: null });
-        setTimeout(() => dispatchEvent(new CustomEvent('impel:files', { detail: files })), 60);
+        if (!files.length) return;
+        if (v.at !== 'chat') go({ at: 'chat', thread: null, project: project?.id });
+        dropped.value = [...dropped.value, ...files];
       }}
     >
       <button type="button" class="i-veil" data-open={form.value === 'phone' && drawer.value} tabIndex={-1} aria-label="Close sidebar" onClick={() => (drawer.value = false)} />
       <Sidebar />
       <main class="i-main" data-live={panel.value ? 'yes' : 'no'} inert={form.value === 'phone' && (drawer.value || panel.value)}>
-        {fresh && <Hero />}
         <header class="i-head" data-tauri-drag-region>
           {form.value === 'phone' ? <IconButton icon="list" size={24} label="Open sidebar" onClick={() => (drawer.value = true)} />
             : <IconButton icon="sidebar-simple" label={slim.value ? 'Show sidebar' : 'Hide sidebar'} onClick={() => (slim.value = !slim.value)} />}
           {v.at === 'chat' && project && <><button type="button" class="i-crumb" onClick={() => go({ at: 'project', id: project.id })}>{project.name}</button><span class="i-crumb is-slash" aria-hidden="true">/</span></>}
           <h1>{title}</h1>
           {chat && <ChatMenu key={chat.id} />}
+          {!mobile && <Desktop />}
           <VoiceButton />
         </header>
         {chat && <Thread key={chat.id} chat={chat} />}
-        {fresh && <div class="i-grow" />}
+        {fresh && <div class="i-grow"><Hero key={form.value} /></div>}
         {v.at !== 'chat' && (
           <section class="i-page" key={v.at === 'project' ? `p${v.id}` : v.at}>
             {v.at === 'vault' && <Vault />}
@@ -112,7 +114,7 @@ function Home() {
 
 function Hero() {
   const phone = form.value === 'phone';
-  const [canvas] = useImpeller({ k: 2.2, from: { grow: 0, s: 0.22, tilt: 1.2 }, pose: { x: 0.5, y: phone ? (hasEngine.value ? 0.32 : 0.28) : 0.325, s: phone ? (hasEngine.value ? 0.36 : 0.32) : 0.275, tilt: 0.46, yaw: -0.42, n: 40, spin: 0.16, flow: phone ? 0 : 0.55 } });
+  const [canvas] = useImpeller({ k: 2.2, from: { grow: 0, s: 0.22, tilt: 1.2 }, pose: { x: 0.5, y: 0.48, s: phone ? (hasEngine.value ? 0.36 : 0.32) : 0.37, tilt: 0.46, yaw: -0.42, n: 40, spin: 0.16, flow: phone ? 0 : 0.55 } });
   return <canvas class="i-hero" ref={canvas} aria-hidden="true" />;
 }
 

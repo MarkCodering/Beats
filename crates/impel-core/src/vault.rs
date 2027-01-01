@@ -34,7 +34,7 @@ pub fn file_name(name: &str) -> String {
     format!("{t:x}-{:x}{}{ext}", N.fetch_add(1, Ordering::Relaxed), if ext.is_empty() { "" } else { "." })
 }
 
-/// The words in a file, or nothing if it has none Impel can read.
+/// The words in a file, or nothing if it has none Beats can read.
 pub fn text(path: &Path, name: &str) -> String {
     let out = match extension(name).as_str() {
         "png" | "jpg" | "jpeg" | "gif" | "webp" | "heic" | "mp3" | "m4a" | "wav" | "mp4" | "mov" | "zip" => return String::new(),
