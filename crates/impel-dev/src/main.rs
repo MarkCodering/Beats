@@ -4,7 +4,7 @@
 //! this computer only. `--actor` replaces the model with one that recites prepared answers, for
 //! looking at screens without a download. None of this is part of the app people install.
 
-use impel_core::{App, Config, Engine, Form, Llama, Options, Result, Stats};
+use impel_core::{App, Config, Engine, Form, Options, Result, Stats};
 use serde_json::{json, Value};
 use std::{
     io::Write,
@@ -67,20 +67,32 @@ fn main() {
         // An empty file is enough for the app to count an engine as installed.
         std::fs::create_dir_all(dir.join("engines")).expect("a folder to work in");
         if !has("--bare") {
-            std::fs::write(dir.join("engines/Qwen3.5-2B-Q4_K_M.gguf"), "").expect("a stand-in engine");
+            std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(dir.join("engines/Qwen3.5-2B-Q4_K_M.gguf"))
+                .expect("a stand-in engine");
         }
     }
 
     let screens: Arc<Mutex<Vec<mpsc::Sender<String>>>> = Arc::default();
     let to = screens.clone();
     let sink = Box::new(move |v: Value| to.lock().unwrap().retain(|s| s.send(format!("data: {v}\n\n")).is_ok()));
-    let engine: Box<dyn Engine> = if actor { Box::new(Actor) } else { Box::new(Llama::default()) };
-    let device = value("--device").unwrap_or_else(|| if phone { "this iPhone" } else { "this Mac" }.into());
+    let engine: Box<dyn Engine> = if actor {
+        Box::new(Actor)
+    } else {
+        #[cfg(feature = "engines")]
+        { Box::new(impel_core::Llama::default()) }
+        #[cfg(not(feature = "engines"))]
+        panic!("Use --actor or build with the engines feature.");
+    };
+    let device = value("--device").unwrap_or_else(|| if phone { "this iPhone" } else if cfg!(target_os = "macos") { "this Mac" } else { "this PC" }.into());
     let config = Config { dir, form: if phone { Form::Phone } else { Form::Computer }, device, memory_gb: if phone { 7.5 } else { 16. } };
     let app = App::open(config, engine, sink).expect("the app to open");
 
-    let server = Server::http("127.0.0.1:4517").expect("port 4517");
-    println!("Impel's core is at http://127.0.0.1:4517");
+    let port = value("--port").map_or(4517, |v| v.parse::<u16>().expect("a valid port"));
+    let server = Server::http(("127.0.0.1", port)).expect("an available local port");
+    println!("Beats’ core is at http://127.0.0.1:{port}");
     for req in server.incoming_requests() {
         let (app, screens) = (app.clone(), screens.clone());
         thread::spawn(move || serve(&app, &screens, req));

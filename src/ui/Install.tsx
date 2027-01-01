@@ -12,7 +12,7 @@ export function Install() {
     <section class="i-box i-get">
       <div>
         <h3>{m.got === null ? 'One download, then it works offline.' : `Installing ${m.name}`}</h3>
-        <p>{m.got === null ? `${m.name}, ${size(m.bytes)}. ${m.about}.` : `${size(m.got)} of ${size(m.bytes)}. Keep Impel open; it picks up where it left off if it stops.`}</p>
+        <p>{m.got === null ? `${m.name}, ${size(m.bytes)}. ${m.about}.` : `${size(m.got)} of ${size(m.bytes)}. Keep Beats open; it picks up where it left off if it stops.`}</p>
       </div>
       {m.got === null ? (
         <Button small kind="primary" onClick={() => void act('install', { id: m.id })}><Icon name="download-simple" size={18} />Install</Button>

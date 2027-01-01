@@ -43,7 +43,7 @@ export function Memory() {
   return (
     <div class="i-wrap">
       <div class="i-title">
-        <div><h2>Memory.</h2><p>One blade for each thing Impel knows. The longer the blade, the more often it helps.</p></div>
+        <div><h2>Memory.</h2><p>One blade for each thing Beats knows. The longer the blade, the more often it helps.</p></div>
         <Switch label="Learn from chats" on={settings.learn} set={(learn) => void act('settings', { learn })} />
       </div>
       <div class="i-mem">

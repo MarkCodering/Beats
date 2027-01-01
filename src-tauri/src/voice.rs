@@ -1,7 +1,7 @@
 //! Speaking aloud on Android.
 //!
 //! Every other platform's web view can speak by itself, so the interface does it there and these
-//! commands do nothing. Android's cannot, so Impel calls the phone's own text-to-speech.
+//! commands do nothing. Android's cannot, so Beats calls the phone's own text-to-speech.
 
 use impel_core::Error;
 use tauri::WebviewWindow;

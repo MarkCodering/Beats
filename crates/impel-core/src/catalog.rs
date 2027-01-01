@@ -1,4 +1,4 @@
-//! The engines Impel can install, and the one download each of them needs.
+//! The engines Beats can install, and the one download each of them needs.
 
 use crate::{Error, Result};
 use serde::Serialize;
@@ -193,7 +193,7 @@ fn pull(agent: &ureq::Agent, a: &Asset, tmp: &Path, have: u64, stop: &AtomicBool
         out.write_all(&buf[..n])?;
         got += n as u64;
         if got > a.bytes && a.sha256.is_some() {
-            return Err(Error::say("The download is larger than it should be, so Impel stopped it."));
+            return Err(Error::say("The download is larger than it should be, so Beats stopped it."));
         }
         if told.elapsed() > Duration::from_millis(120) {
             told = Instant::now();

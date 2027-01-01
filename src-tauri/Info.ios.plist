@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>So that you can talk to Impel. What you say is understood on this device and never leaves it.</string>
+  <string>So that you can talk to Beats. What you say is understood on this device and never leaves it.</string>
   <key>NSCameraUsageDescription</key>
   <string>So that you can take a photo to keep in the Vault. It never leaves this device.</string>
   <key>NSPhotoLibraryUsageDescription</key>

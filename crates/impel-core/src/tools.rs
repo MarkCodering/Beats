@@ -62,7 +62,7 @@ pub fn of_plugin(e: &Extension) -> Option<Offer> {
         "schedule" => (
             "schedule_task",
             "Creates a repeating task. `days` holds any of mon tue wed thu fri sat sun.",
-            json!({"name": "Morning brief", "ask": "what Impel should do then", "days": ["mon"], "time": "07:30"}),
+            json!({"name": "Morning brief", "ask": "what Beats should do then", "days": ["mon"], "time": "07:30"}),
             true,
             false,
         ),

@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>So that you can talk to Impel. What you say is understood on this device and never leaves it.</string>
+  <string>So that you can talk to Beats. What you say is understood on this device and never leaves it.</string>
 </dict>
 </plist>

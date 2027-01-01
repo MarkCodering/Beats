@@ -25,7 +25,7 @@ function pose(step: number, blades: number, fitted: boolean, phone: boolean) {
     { x: 0.957, y: 0.062, s: 0.026, tilt: 0.12, yaw: -0.1, n: 15, spin: 0.6, flow: 0, shroud: 0, explode: 0, pitch: 1 },
   ][step];
   const narrow = [
-    { x: 0.5, y: 0.31, s: 0.5 }, { x: 0.5, y: 0.27, s: 0.3 }, { x: 0.5, y: 0.1, s: 0.13, flow: 0 }, { x: 0.5, y: 0.6, s: 0.44 },
+    { x: 0.5, y: 0.53, s: 0.37 }, { x: 0.5, y: 0.27, s: 0.3 }, { x: 0.5, y: 0.1, s: 0.13, flow: 0 }, { x: 0.5, y: 0.6, s: 0.44 },
     { x: 0.5, y: 0.17, s: 0.155 }, { x: 0.5, y: 0.235, s: 0.31 }, { x: 0.91, y: 0.085, s: 0.052 },
   ][step];
   return { ...wide, ...(phone ? narrow : {}), alpha: 1, grow: 1, light: step === LAST ? 1.9 : 1 };
@@ -42,7 +42,7 @@ const WEEK = [['Work', 'Work'], ['Study', 'Work'], ['Family', 'People'], ['Cooki
 export function FirstRun() {
   const s = state.value;
   const [step, setStep] = useState(0);
-  const [pick, setPick] = useState(s.best);
+  const [pick, setPick] = useState(s.engines.find((e) => e.installed)?.id ?? s.best);
   const [name, setName] = useState(s.settings.name);
   const [tone, setTone] = useState<'short' | 'full' | ''>('');
   const [week, setWeek] = useState<string[]>([]);
@@ -81,7 +81,7 @@ export function FirstRun() {
   const finish = () => void act('settings', { onboarded: true });
 
   const copy = [
-    ['Intelligence that stays home.', `Impel is an assistant that lives on ${s.device}. It needs no account, no subscription and, after one download, no connection.`],
+    ['Intelligence that stays home.', `Beats is an assistant that lives on ${s.device}. It needs no account, no subscription and, after one download, no connection.`],
     ['Fit the engine.', 'One download, then it is yours. Choose how much room to give it. You can change this later.'],
     ['Ask. It thinks here.', 'Answers arrive finished: tables, charts, code and drafts you can use as they are.'],
     ['One line does it all.', 'Drop in files and photos. Type / for a command, or @ for a skill or plugin.'],
@@ -93,7 +93,7 @@ export function FirstRun() {
   return (
     <div class="i-root o-root" data-theme={theme.value} data-form={form.value} data-plat={platform} data-touch={mobile} data-at={`k${step}`} data-move="yes">
       <canvas class="o-stage" ref={canvas} aria-hidden="true" />
-      <header class="o-top"><p>Impel</p>{step < LAST && <Button small onClick={() => void go(LAST)}>Skip</Button>}</header>
+      <header class="o-top"><p>Beats</p>{step < LAST && <Button small onClick={() => void go(LAST)}>Skip</Button>}</header>
       {step === 2 && <Demo key="demo" />}
       {step === 3 && <Line />}
       {step === 4 && (
@@ -129,7 +129,7 @@ export function FirstRun() {
             {fitted || busy ? <Button kind="primary" onClick={() => void go(2)}>Continue</Button> : <Button kind="primary" onClick={() => void act('install', { id: m.id })}>Install {m.name}</Button>}
           </div>
         )}
-        {step !== 1 && <Button kind="primary" onClick={() => (step === LAST ? finish() : void go(step + 1))}>{step === 0 ? 'Begin' : step === LAST ? 'Open Impel' : 'Continue'}</Button>}
+        {step !== 1 && <Button kind="primary" onClick={() => (step === LAST ? finish() : void go(step + 1))}>{step === 0 ? 'Begin' : step === LAST ? 'Open Beats' : 'Continue'}</Button>}
       </div>
       <nav class="o-ticks" aria-label="Steps">
         {Array.from({ length: LAST + 1 }, (_, i) => <button key={i} type="button" aria-label={`Step ${i + 1} of ${LAST + 1}`} aria-current={i === step} data-past={i < step ? 'yes' : 'no'} onClick={() => void go(i)}><i /></button>)}

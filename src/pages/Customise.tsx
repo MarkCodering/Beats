@@ -45,7 +45,7 @@ export function Customise() {
 
   return (
     <div class="i-wrap">
-      <div class="i-title"><div><h2>Customise.</h2><p>Tune how Impel answers. The change applies to the next thing you ask.</p></div></div>
+      <div class="i-title"><div><h2>Customise.</h2><p>Tune how Beats answers. The change applies to the next thing you ask.</p></div></div>
       <div class="i-two">
         <div class="i-secs">
           <section class="i-sec">

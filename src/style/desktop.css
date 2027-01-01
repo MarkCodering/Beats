@@ -1,0 +1,83 @@
+/* Keep onboarding copy and interactive examples in separate columns. */
+[data-form=desk].o-root { --edge:clamp(24px,4vw,64px) }
+[data-form=desk][data-at=k0] .o-stage { width:90%; left:10%; mask-image:linear-gradient(to right, transparent 38%,black 51%) }
+[data-form=desk] .o-top { inset:20px var(--edge) auto }
+[data-form=desk] .o-copy { left:var(--edge); width:min(500px,40%); bottom:6vh; max-height:calc(94vh - 84px); overflow:auto }
+[data-form=desk] .o-copy h1 { font-size:clamp(34px,4.4vw,var(--type-4xl)) }
+[data-form=desk] .o-demo { right:var(--edge); width:min(600px,48%); top:84px; bottom:100px }
+[data-form=desk] .o-line { bottom:24vh }
+[data-form=desk] .o-ticks { right:var(--edge); bottom:4vh }
+[data-form=desk] .o-card { overflow:auto }
+[data-form=desk] .o-talk { overflow:auto }
+[data-form=desk] .o-demo .i-asks { flex-wrap:nowrap; overflow:auto; padding-bottom:6px }
+[data-form=desk] .o-demo .i-asks button { flex:none }
+@media(max-height:700px), (max-width:980px) {
+  [data-form=desk] .o-card { gap:14px; padding:20px }
+  [data-form=desk] .o-copy { gap:12px }
+  [data-form=desk] .o-copy>p { font-size:var(--type-sm) }
+  [data-form=desk] .o-copy h1 { font-size:34px }
+  [data-form=desk] .o-chips button { min-height:36px; padding-inline:12px }
+  [data-form=desk] .o-demo .i-menu { max-height:30vh }
+  [data-form=desk] .o-stage { mask-image:linear-gradient(to right,transparent 34%,black 55%) }
+  [data-form=desk]:is([data-at=k2],[data-at=k4]) .o-stage { mask-image:linear-gradient(to bottom,black 30%,transparent 52%) }
+}
+
+[data-form=desk] .i-live { max-height:calc(100% - 88px); overflow:auto }
+[data-form=desk] .i-live canvas { min-height:84px; height:min(248px,30vh) }
+[data-form=desk] .i-live .i-say { flex:none }
+[data-form=desk] .i-crumb { max-width:34%; overflow:hidden; text-overflow:ellipsis }
+[data-form=desk] .i-more { position:static }
+[data-form=desk] .i-menu.is-down { left:24px; right:auto }
+.i-main>.i-grow { position:relative; min-height:0 }
+[data-form=desk] .i-hero { mask-image:linear-gradient(transparent,black 12%,black 88%,transparent) }
+[data-form=desk] .i-greet { overflow-wrap:anywhere }
+[data-form=desk] .i-dock .i-asks { flex-wrap:wrap; max-height:88px; overflow:auto; scrollbar-width:thin }
+[data-form=desk] .i-dock .i-asks button { max-width:100%; white-space:normal }
+[data-plat=macos] .o-top { left:108px }
+[data-plat=macos][data-form=phone] .i-head { padding-left:92px!important }
+[data-plat=macos][data-form=phone] .i-side { padding-top:56px }
+[data-plat=macos][data-form=phone] .i-side>canvas { top:56px; height:calc(100% - 64px) }
+[data-form=desk] .i-page { container-type:inline-size }
+.i-file>span { overflow-wrap:anywhere }
+.i-dock .i-tray { max-height:22vh; overflow:auto }
+.i-side[data-min=yes]:is(:hover,:focus-within) { z-index:6 }
+@container (max-width:690px) {
+  .i-wrap :is(.i-two,.i-mem) { grid-template-columns:minmax(0,1fr); gap:24px }
+  .i-wrap :is(.i-ring,.i-tune) { position:static }
+  .i-wrap .i-tune canvas { height:180px }
+  .i-wrap .i-rows:not(.is-keep)>li { grid-template-columns:minmax(0,1fr) }
+  .i-wrap .i-find { width:100% }
+  .i-wrap .bt-tabs { max-width:100%; overflow:auto }
+}
+@media(max-width:1199px) {
+  [data-form=desk] .i-main[data-live=yes]>:is(.i-scroll,.i-page) { margin-right:0 }
+  [data-form=desk] .i-main[data-live=yes]>.i-dock { margin:0 auto; width:100%; max-width:792px }
+  [data-form=desk] .i-page { padding-inline:24px }
+}
+@media(max-height:680px), (max-width:1100px) {
+  [data-form=desk] .i-greet { font-size:var(--type-xl)!important; margin-bottom:14px!important }
+
+}
+
+.i-search { display:flex; align-items:center; gap:8px; flex:none; margin-left:auto; padding:0 12px; height:36px;
+  background:var(--frosted); color:var(--contrast-high); border:0; border-radius:var(--radius-full); cursor:pointer; font-size:var(--type-xs) }
+.i-search:hover { background:var(--frosted-strong); color:var(--primary) }
+.i-search kbd { font:inherit; font-size:var(--type-2xs); margin-left:12px }
+.i-head:has(.i-search) .i-voice { margin-left:0 }
+.i-switcher { width:min(520px,90vw); background:var(--surface); color:var(--primary); padding:0; border:0;
+  border-radius:var(--radius-2xl); box-shadow:var(--shadow-lg); margin:14vh auto auto }
+.i-switcher::backdrop { background:var(--backdrop) }
+.i-switcher header,.i-switcher li { display:flex; align-items:center; gap:12px; padding:10px 16px }
+.i-switcher header { border-bottom:1px solid var(--contrast-lower) }
+.i-switcher input { background:none; border:0; flex:1; min-width:0; outline:none }
+.i-switcher ul { padding:8px; max-height:52vh; overflow:auto; scrollbar-width:thin }
+.i-switcher li { cursor:pointer; border-radius:var(--radius-lg); font-size:var(--type-xs) }
+.i-switcher li span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.i-switcher li small { margin-left:auto; color:var(--contrast-high) }
+.i-switcher li:hover { background:var(--frosted) }
+.i-switcher li[aria-selected=true] { background:var(--frosted-strong) }
+.i-switcher p { padding:0 20px 20px; color:var(--contrast-high) }
+@media(max-width:1000px) {
+  .i-search { width:36px; justify-content:center; padding:0 }
+  .i-search :is(span,kbd) { display:none }
+}

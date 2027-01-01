@@ -256,7 +256,7 @@ impl App {
                 }
                 Value::Null
             }
-            _ => return Err(Error::say(format!("Impel does not know how to “{cmd}”."))),
+            _ => return Err(Error::say(format!("Beats does not know how to “{cmd}”."))),
         };
         i.changed();
         Ok(out)
@@ -440,7 +440,7 @@ impl Inner {
         }
         let mut busy = lock(&self.busy);
         if busy.is_some() {
-            return Err(Error::say("Impel is still answering. Stop it first, or wait a moment."));
+            return Err(Error::say("Beats is still answering. Stop it first, or wait a moment."));
         }
         let files: Vec<FileRef> =
             ask.files.iter().filter_map(|id| s.item(*id).transpose()).map(|i| i.map(|i| FileRef { id: i.id, name: i.name, kind: i.kind, size: i.size })).collect::<Result<_>>()?;
@@ -481,7 +481,7 @@ impl Inner {
     fn again(self: &Arc<Self>, id: i64) -> Result<Value> {
         let s = &self.store;
         if lock(&self.busy).is_some() {
-            return Err(Error::say("Impel is still answering. Stop it first, or wait a moment."));
+            return Err(Error::say("Beats is still answering. Stop it first, or wait a moment."));
         }
         let old = s.turn(id)?.ok_or_else(|| Error::say("That question is gone."))?;
         let thread = s.turn_thread(id)?.ok_or_else(|| Error::say("That chat is gone."))?;

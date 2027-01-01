@@ -1,5 +1,5 @@
 // A phone does not let an app work while it is closed, so each scheduled task also gets a
-// notification at its time. Opening it wakes Impel, which then does what is owed.
+// notification at its time. Opening it wakes Beats, which then does what is owed.
 
 import { inApp, mobile } from './core';
 import type { Task } from './types';
@@ -19,9 +19,9 @@ export async function remind(tasks: Task[], ask: boolean) {
     const [hour, minute] = t.time.split(':').map(Number);
     for (let d = 0; d < 7; d++) {
       if (!((t.days >> d) & 1)) continue;
-      // The plugin counts from Sunday as 1; Impel counts from Monday as 0.
+      // The plugin counts from Sunday as 1; Beats counts from Monday as 0.
       const weekday = ((d + 1) % 7) + 1;
-      n.sendNotification({ id: t.id * 7 + d, title: t.name, body: 'It is time. Open Impel to start it.', schedule: n.Schedule.interval({ weekday, hour, minute }, true) });
+      n.sendNotification({ id: t.id * 7 + d, title: t.name, body: 'It is time. Open Beats to start it.', schedule: n.Schedule.interval({ weekday, hour, minute }, true) });
     }
   }
 }

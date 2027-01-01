@@ -11,7 +11,7 @@ pub enum Error {
     Db(#[from] rusqlite::Error),
     #[error("A file could not be read or written. ({0})")]
     Io(#[from] std::io::Error),
-    #[error("Something arrived in a form Impel does not understand. ({0})")]
+    #[error("Something arrived in a form Beats does not understand. ({0})")]
     Json(#[from] serde_json::Error),
     #[error("The connection failed. Check that this device is online, then try again. ({0})")]
     Net(#[from] Box<ureq::Error>),

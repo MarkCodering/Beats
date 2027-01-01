@@ -102,7 +102,7 @@ mod llama {
     }
 
     fn gone<T>(_: T) -> Error {
-        Error::say("The engine stopped unexpectedly. Open Impel again to restart it.")
+        Error::say("The engine stopped unexpectedly. Open Beats again to restart it.")
     }
 
     impl Engine for Llama {

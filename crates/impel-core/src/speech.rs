@@ -8,7 +8,7 @@ pub struct Ears;
 #[cfg(not(feature = "whisper"))]
 impl Ears {
     pub fn load(_: &std::path::Path) -> crate::Result<Self> {
-        Err(crate::Error::say("This build of Impel cannot hear."))
+        Err(crate::Error::say("This build of Beats cannot hear."))
     }
     pub fn hear(&mut self, _: &[f32]) -> crate::Result<String> {
         Ok(String::new())
@@ -44,7 +44,7 @@ mod whisper {
         pub fn load(dir: &Path) -> Result<Self> {
             let config: Config = serde_json::from_slice(&fs::read(dir.join("whisper-config.json"))?)?;
             let tokens: Value = serde_json::from_slice(&fs::read(dir.join("whisper-tokenizer.json"))?)?;
-            // SAFETY: the file is Impel's own, checked when it was installed, and nothing writes to it afterwards.
+            // SAFETY: the file is Beats’ own, checked when it was installed, and nothing writes to it afterwards.
             let weights = unsafe { VarBuilder::from_mmaped_safetensors(&[dir.join("whisper.safetensors")], DType::F32, &Device::Cpu) }.map_err(broke)?;
             let model = Whisper::load(&weights, config.clone()).map_err(broke)?;
 

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { grille } from '../art/ticks';
 import { clamp } from '../art/surface';
 import { addFiles } from '../files';
-import { act, ask, form, go, hasEngine, live, say, size, state, tray } from '../store';
+import { act, ask, dropped, form, go, hasEngine, live, say, size, state, tray } from '../store';
 import type { FileRef } from '../types';
 import { Icon, IconButton, useInstrument } from './bits';
 import { Install } from './Install';
@@ -75,10 +75,11 @@ export function Prompt({ asks }: { asks?: string[] }) {
     return () => document.removeEventListener('pointerdown', away);
   }, [menu]);
   useEffect(() => {
-    const drop = (e: Event) => void add((e as CustomEvent<File[]>).detail);
-    addEventListener('impel:files', drop);
-    return () => removeEventListener('impel:files', drop);
-  }, []);
+    const files = dropped.value;
+    if (!files.length) return;
+    dropped.value = [];
+    void add(files);
+  }, [dropped.value]);
 
   async function add(list: Iterable<File>) {
     const all = [...list];
@@ -126,7 +127,7 @@ export function Prompt({ asks }: { asks?: string[] }) {
     setMenu('');
     live.value = null;
     // Put the keyboard away on a phone, so that the answer has the screen.
-    if (form.value === 'phone') input.current!.blur();
+    if (s.phone) input.current!.blur();
     try {
       await ask({ text: what, files: files.map((f) => f.id), chips: chips.map((c) => c.key) });
     } catch (e) {
@@ -154,7 +155,7 @@ export function Prompt({ asks }: { asks?: string[] }) {
     if (e.key === 'Escape') return setMenu('');
     if (e.key === 'Backspace' && !text && chips.length) return setChips(chips.slice(0, -1));
     // On a phone, return starts a new line and the arrow sends.
-    if (e.key === 'Enter' && !e.shiftKey && form.value === 'desk') {
+    if (e.key === 'Enter' && !e.shiftKey && !s.phone) {
       e.preventDefault();
       if (!busy) void send();
     }
@@ -224,7 +225,7 @@ export function Prompt({ asks }: { asks?: string[] }) {
           rows={1}
           value={text}
           placeholder="Ask, or drop something in."
-          aria-label="Message Impel"
+          aria-label="Message Beats"
           aria-controls={options.length ? 'i-menu' : undefined}
           aria-activedescendant={options.length ? `i-opt-${sel}` : undefined}
           enterkeyhint="enter"
